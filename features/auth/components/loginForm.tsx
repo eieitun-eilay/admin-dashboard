@@ -2,6 +2,7 @@
 
 import { Resolver, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useLogin } from "../hooks/useLogin";
 import { LoginFormValues, loginSchema } from "../schema/auth";
 import AuthForm from "./authForm";
@@ -15,16 +16,10 @@ export default function LoginForm() {
   const {
     register,
     handleSubmit,
-    formState: {
-      errors,
-      isSubmitting,
-    },
+    formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema) as Resolver<LoginFormValues>,
-    defaultValues: {
-      email: "",
-      password: "",
-    },
+    defaultValues: { email: "", password: "" },
   });
 
   async function onSubmit(data: LoginFormValues) {
@@ -32,44 +27,53 @@ export default function LoginForm() {
   }
 
   return (
-    <AuthForm title="Login">
-
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
-      >
+    <AuthForm
+      title="Log in to your account."
+      description="Enter your email address and password to log in."
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
         <FormInput
-          label="Email"
+          label="Email Address"
           type="email"
-          placeholder="john@example.com"
+          placeholder="Email Address"
           register={register("email")}
           error={errors.email}
         />
 
-        <FormInput
-          label="Password"
-          type="password"
-          placeholder="********"
-          register={register("password")}
-          error={errors.password}
-        />
+        <div className="relative">
+          <FormInput
+            label="Password"
+            type="password"
+            placeholder="Password"
+            register={register("password")}
+            error={errors.password}
+          />
+          <Link
+            href="/forgot-password"
+            className="absolute right-0 top-0 text-sm font-semibold text-blue-600 hover:underline"
+          >
+            Forgot password?
+          </Link>
+        </div>
 
-        <SubmitButton
-          type="submit"
-          loading={login.isPending || isSubmitting}
-        >
-          Login
-        </SubmitButton>
+        <div className="pt-2 flex justify-center w-full">
+          <SubmitButton
+            type="submit"
+            fullWidth={true}
+            loading={login.isPending || isSubmitting}
+          >
+            Login
+          </SubmitButton>
+        </div>
       </form>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <AuthFooter
           text="Don't have an account?"
-          linkText="Register"
+          linkText="Sign Up"
           href="/register"
         />
       </div>
-
     </AuthForm>
   );
 }

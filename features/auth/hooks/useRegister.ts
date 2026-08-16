@@ -14,7 +14,7 @@ export function useRegister() {
     mutationFn: register,
 
     onSuccess: () => {
-      router.push("/auth/login"); // or "/login" depending on your routes
+      router.push("/login"); // or "/login" depending on your routes
     },
   });
 }

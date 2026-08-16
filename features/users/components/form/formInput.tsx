@@ -16,8 +16,8 @@ export default function FormInput({
   error,
 }: Props) {
   return (
-    <div className="space-y-1">
-      <label className="font-medium">{label}</label>
+    <div className="flex flex-col gap-2">
+      <label className="font-medium ">{label}</label>
 
       <input
         type={type}

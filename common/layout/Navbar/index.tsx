@@ -5,7 +5,7 @@ interface NavbarProps {
   brandName?: string;
 }
 
-export function Navbar({ brandName = "Start Bootstrap" }: NavbarProps) {
+export function Navbar({ brandName = "Dashboard" }: NavbarProps) {
   return (
     <nav className="h-14 bg-[#343a40] flex items-center justify-between px-4 w-full">
       {/* Left Side: Brand Name */}
